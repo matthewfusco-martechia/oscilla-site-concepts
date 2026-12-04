@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en" data-tone="mono">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Research — Oscilla</title>
+<meta name="description" content="Oscilla is an independent applied AI lab. We research how far intelligence can go on the hardware you already own, and ship what we learn as apps for iPhone and Mac.">
+<script>
+  (function () {
+    var t = new URLSearchParams(location.search).get('tone');
+    if (!t) { try { t = localStorage.getItem('oscilla-tone'); } catch (e) {} }
+    if (t === 'mono' || t === 'ember' || t === 'paper') document.documentElement.setAttribute('data-tone', t);
+  })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Hanken+Grotesk:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="frame" aria-hidden="true"></div>
+
+<header class="top" id="header">
+  <div class="top-in">
+    <a class="logo" href="index.html">
+      <img class="l-dark" src="../assets/oscilla-lockup-dark.svg" alt="Oscilla" width="102" height="20">
+      <img class="l-light" src="../assets/oscilla-lockup-light.svg" alt="Oscilla" width="102" height="20">
+    </a>
+    <nav class="links" aria-label="Primary">
+      <a href="research.html" aria-current="page">Research</a>
+      <a href="products.html">Products</a>
+      <a href="index.html#journal">Journal</a>
+      <a href="index.html#about">About</a>
+    </nav>
+    <div class="push">
+      <a class="btn sm" href="#get">Download</a>
+      <button class="btn sm two menu-btn" type="button" id="menuBtn" aria-expanded="false" aria-controls="menu">Menu</button>
+    </div>
+  </div>
+</header>
+<nav class="sheet" id="menu" aria-label="Menu" hidden>
+  <a class="big" href="research.html">Research</a>
+  <a class="big" href="products.html">Products</a>
+  <a class="big" href="index.html#journal">Journal</a>
+  <a class="big" href="index.html#about">About</a>
+  <a class="btn" href="#get">Download</a>
+</nav>
+
+<main id="main">
+  <div class="hero sub" id="top">
+    <div class="glow" aria-hidden="true"></div>
+    <canvas id="field" data-art="hero-research" aria-hidden="true"></canvas>
+    <div class="hero-copy">
+      <p class="small">Research</p>
+      <h1>Working on every layer of local AI.</h1>
+      <p class="lede">Oscilla researches efficient on-device inference and ships what it learns. Research informs the engineering, the engineering becomes products, and the products let you try the work.</p>
+      <div class="actions">
+        <a class="btn" href="#oslo">OSLO 1.5B</a>
+        <a class="more" href="#inference">OS Inference</a>
+      </div>
+    </div>
+  </div>
+
+  <section class="sec" aria-labelledby="l-h">
+    <div class="wrap">
+      <h2 class="h-sec" id="l-h">Four layers. <span class="g">Three are released, one is still in research.</span></h2>
+      <ul class="layers">
+        <li><span class="small">The engine</span><h3>OS Inference</h3><div class="meta"><span class="st" data-s="research">In research</span></div></li>
+        <li><span class="small">The model</span><h3>OSLO 1.5B</h3><div class="meta"><span class="st">Released</span></div></li>
+        <li><span class="small">The system</span><h3>OS Bridge</h3><div class="meta"><span class="st">Released</span></div></li>
+        <li><span class="small">The apps</span><h3>Oscilla for iOS and macOS</h3><div class="meta"><span class="st">Released</span></div></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec" id="areas" aria-labelledby="a-h">
+    <div class="wrap">
+      <h2 class="h-sec" id="a-h">Three research areas. <span class="g">Each one says where it stands.</span></h2>
+      <ul class="areas">
+        <li>
+          <h3>Efficient inference</h3>
+          <p>Making models run faster, in less memory and with less energy, on Apple silicon. OS Inference, our experimental engine, lives here.</p>
+          <div class="meta"><span class="st" data-s="research">In research</span></div>
+        </li>
+        <li>
+          <h3>Personal systems</h3>
+          <p>Memory, assistants, and devices that share one intelligence. OS Bridge came out of this work, and the work continues.</p>
+          <div class="meta"><span class="st">Released</span><span class="st" data-s="research">In research</span></div>
+        </li>
+        <li>
+          <h3>Open tooling</h3>
+          <p>What other developers would need to build on-device AI well. We have not shipped anything here yet, and we would rather say so plainly.</p>
+          <div class="meta"><span class="st" data-s="planned">Planned</span></div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec" id="oslo" aria-labelledby="o-h">
+    <div class="wrap">
+      <div class="panel model">
+        <div class="art"><canvas data-art="oslo" aria-hidden="true"></canvas></div>
+        <div class="txt">
+          <span class="small">Model</span>
+          <h2 id="o-h" style="font-size:clamp(32px,3.5vw,48px)">OSLO 1.5B</h2>
+          <div class="meta"><span class="st">Released</span><span>9 Oct 2026</span></div>
+          <p>Our first fine-tuned language model, built for local use. It is based on Qwen 2.5 and published on Hugging Face.</p>
+          <dl class="spec">
+            <div><dt>Parameters</dt><dd>1.5 billion</dd></div>
+            <div><dt>Context window</dt><dd>32K</dd></div>
+            <div><dt>On device</dt><dd>About 1.6 GB at 8-bit</dd></div>
+            <div><dt>Runs on</dt><dd>iPhone 13 and newer</dd></div>
+          </dl>
+          <div class="get">
+            <a class="btn" href="https://huggingface.co/Oscilla/OSLO-1.5B-MLX-8bit">View on Hugging Face</a>
+            <a class="more" href="https://www.oscilla.ai/blog/introducing-oslo-1.5b-our-first-model-built-for-local-ai">Read the introduction</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="inference" aria-labelledby="inf-h">
+    <div class="wrap">
+      <div class="split inf-head">
+        <div>
+          <h2 class="h-sec" id="inf-h">OS Inference. <span class="g">An engine for Apple silicon, still in research.</span></h2>
+          <div class="meta" style="margin-top:18px"><span class="st" data-s="research">In research</span><span>No public release</span></div>
+        </div>
+        <div class="notes">
+          <div><h3>The problem</h3><p>Open models are now small enough to fit on a phone. Running them well is a different problem. A phone has little memory to spare, a small battery, and no fan.</p></div>
+          <div><h3>The approach</h3><p>An experimental inference engine for Apple silicon, with an emphasis on iPhone. It is where we test what we learn about speed, memory and energy.</p></div>
+        </div>
+      </div>
+      <figure class="inf-fig">
+        <div class="inf-art"><div class="glow" aria-hidden="true"></div><canvas id="engine" aria-hidden="true"></canvas></div>
+        <figcaption class="small">Illustration, not a measurement. A model's weights pass through a phone and leave in order.</figcaption>
+      </figure>
+      <dl class="inf-status">
+        <div><dt>Status:</dt> <dd>In research</dd></div>
+        <div><dt>Release:</dt> <dd>None yet</dd></div>
+        <div><dt>Results:</dt> <dd>We will share results once we have measured them.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="sec" id="journal" aria-labelledby="j-h">
+    <div class="wrap split">
+      <div>
+        <h2 class="h-sec" id="j-h">From the journal. <span class="g">Research notes and releases.</span></h2>
+        <a class="more" href="https://www.oscilla.ai/blog">View all</a>
+      </div>
+      <div>
+        <ul class="list">
+          <li><a href="https://www.oscilla.ai/blog/inside-lfm3-liquid-ai-oscilla"><span class="title">Inside LFM3: Liquid AI's latest models come to Oscilla</span><span class="meta"><span>Model release</span><span>30 Oct 2026</span></span></a></li>
+          <li><a href="https://www.oscilla.ai/blog/introducing-oslo-1.5b-our-first-model-built-for-local-ai"><span class="title">Introducing OSLO 1.5B, our first model built for local AI</span><span class="meta"><span>Research</span><span>9 Oct 2026</span></span></a></li>
+          <li><a href="https://www.oscilla.ai/blog/why-open-models-matter-for-the-future-of-ai"><span class="title">Why open models matter for the future of AI</span><span class="meta"><span>Essay</span><span>9 Oct 2026</span></span></a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="closing dark" id="get" aria-labelledby="close-h">
+    <div class="band"><div class="glow" aria-hidden="true"></div><canvas data-art="band" aria-hidden="true"></canvas></div>
+    <div class="closing-copy">
+      <h2 id="close-h">The work is free to try.</h2>
+      <div class="get">
+        <a class="btn" href="https://apps.apple.com/us/app/oscilla-local-ai/id6759628356">Download for iPhone</a>
+        <a class="btn two" href="https://www.oscilla.ai/download">Download for Mac</a>
+      </div>
+      <p class="get-note">Free. No subscription. No app-imposed rate limits.</p>
+      <p class="small">Requires iOS 26 or later, or macOS 26 or later on Apple silicon.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="logo" href="index.html">
+      <img class="l-dark" src="../assets/oscilla-lockup-dark.svg" alt="Oscilla" width="92" height="18">
+      <img class="l-light" src="../assets/oscilla-lockup-light.svg" alt="Oscilla" width="92" height="18">
+    </a>
+    <ul>
+      <li><a href="research.html">Research</a></li>
+      <li><a href="products.html">Products</a></li>
+      <li><a href="index.html#journal">Journal</a></li>
+      <li><a href="index.html#about">About</a></li>
+      <li><a href="mailto:contact@oscilla.ai">Contact</a></li>
+    </ul>
+    <ul>
+      <li><a href="https://x.com/OscillaAI">X</a></li>
+      <li><a href="https://www.linkedin.com/company/oscilla-ai/">LinkedIn</a></li>
+      <li><a href="https://www.oscilla.ai/terms-of-service">Terms</a></li>
+      <li><a href="https://www.oscilla.ai/privacy-policy">Privacy</a></li>
+      <li>© 2026 Oscilla</li>
+    </ul>
+  </div>
+</footer>
+
+<div class="tone" role="group" aria-label="Prototype: tone">
+  <span>Prototype: tone</span>
+  <button type="button" data-set-tone="mono" aria-pressed="true">mono</button>
+  <button type="button" data-set-tone="ember" aria-pressed="false">ember</button>
+  <button type="button" data-set-tone="paper" aria-pressed="false">paper</button>
+</div>
+<script src="site.js"></script>
+</body>
+</html>

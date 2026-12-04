@@ -642,16 +642,42 @@
     if (moving) raf = requestAnimationFrame(tick); else lastT = 0;
   }
 
+  /* Build only once the layout is final (web fonts in), and rebuild only when the layout really
+     changed. Rebuilding mid-draw is what made the line jump on page changes. */
+  var started = false, lastSig = '';
+  function sig() {
+    var s = root.clientWidth + ':' + Math.ceil(document.body.getBoundingClientRect().height);
+    [].forEach.call(document.querySelectorAll('[data-wave]'), function (el) {
+      var b = el.getBoundingClientRect();
+      s += ':' + Math.round(b.top + window.scrollY) + ',' + Math.round(b.height);
+    });
+    return s;
+  }
+  function buildIfChanged(force) {
+    if (!started) return;
+    if (!force && sig() === lastSig) return;
+    build();
+    lastSig = sig();
+  }
+  function start() {
+    if (started) return;
+    started = true;
+    buildIfChanged(true);
+    requestAnimationFrame(function () { svg.classList.remove('is-waiting'); });
+  }
   var timer = 0, timer2 = 0;
   function rebuild() {
     clearTimeout(timer); clearTimeout(timer2);
-    timer = setTimeout(build, 80);
-    timer2 = setTimeout(build, 450);   // once more after layout has settled
+    timer = setTimeout(buildIfChanged, 80);
+    timer2 = setTimeout(buildIfChanged, 450);   // once more after layout has settled
   }
 
-  build();
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(build);
-  window.addEventListener('load', build);
+  svg.classList.add('is-waiting');
+  if (document.fonts && document.fonts.status !== 'loaded') {
+    document.fonts.ready.then(start);
+    setTimeout(start, 1500);                   // never wait longer than this
+  } else start();
+  window.addEventListener('load', function () { buildIfChanged(); });
   window.addEventListener('resize', rebuild);
   if ('ResizeObserver' in window) new ResizeObserver(rebuild).observe(document.body);
   window.addEventListener('scroll', function () { apply(false); }, { passive: true });

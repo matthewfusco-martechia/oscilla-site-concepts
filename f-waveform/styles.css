@@ -660,3 +660,15 @@ a { color: inherit; }
 .line-pick button:focus-visible, .line-pick input:focus-visible { outline: 2px solid var(--bg); outline-offset: 2px; }
 @media (max-width: 600px) { .line-pick { right: 8px; bottom: 8px; gap: 6px; } .line-pick .line-pick__label { display: none; } }
 @media (max-width: 600px) { .font-pick + .line-pick, .line-pick { bottom: 8px; } .font-pick { bottom: 52px; } }
+
+/* Page changes: the line waits for the final layout, then fades in and draws. */
+.wave { transition: opacity .45s ease; }
+.wave.is-waiting { opacity: 0; transition: none; }
+/* Soft cross-fade between pages (Chrome, Edge, Safari 18.2+); the header stays put. */
+@view-transition { navigation: auto; }
+.site-header { view-transition-name: site-header; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .3s; }
+@media (prefers-reduced-motion: reduce) {
+  .wave { transition: none; }
+  @view-transition { navigation: none; }
+}

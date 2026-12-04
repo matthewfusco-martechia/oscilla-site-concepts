@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oscilla — an independent applied AI lab</title>
+<meta name="description" content="Oscilla is an independent applied AI lab. We research how far intelligence can go on the hardware you already own, and ship what we learn as apps for iPhone and Mac.">
+<meta name="color-scheme" content="dark light">
+<script>(function(){var t=null;try{t=new URLSearchParams(location.search).get("theme");if(t==="dark"||t==="light"){localStorage.setItem("oscilla-theme",t)}else{t=localStorage.getItem("oscilla-theme")}}catch(e){}document.documentElement.setAttribute("data-theme",t==="light"?"light":"dark")})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,300..500;1,6..72,300..500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap grid">
+    <a class="logo" href="index.html"><img class="logo-dark" src="../assets/oscilla-lockup-dark.svg" alt="Oscilla" width="102" height="20"><img class="logo-light" src="../assets/oscilla-lockup-light.svg" alt="Oscilla" width="102" height="20"></a>
+    <nav class="nav" aria-label="Primary">
+      <ul><li><a href="research.html">Research</a></li><li><a href="products.html">Products</a></li><li><a href="index.html#journal">Journal</a></li><li><a href="index.html#about">About</a></li></ul>
+      <div class="nav__end"><button class="theme-btn" type="button" data-theme-toggle aria-label="Switch to light theme"><span aria-hidden="true"></span></button><a class="pill pill--small" href="products.html#download">Download</a></div>
+    </nav>
+    <div class="header-end"><button class="theme-btn" type="button" data-theme-toggle aria-label="Switch to light theme"><span aria-hidden="true"></span></button><button class="menu-btn" type="button" data-menu-open aria-expanded="false" aria-controls="menu">Menu</button></div>
+  </div>
+</header>
+<div class="sheet" id="menu" role="dialog" aria-modal="true" aria-label="Menu" hidden>
+  <div class="sheet__top">
+    <a class="logo" href="index.html"><img class="logo-dark" src="../assets/oscilla-lockup-dark.svg" alt="Oscilla" width="102" height="20"><img class="logo-light" src="../assets/oscilla-lockup-light.svg" alt="Oscilla" width="102" height="20"></a>
+    <button class="menu-btn" type="button" data-menu-close>Close</button>
+  </div>
+  <nav aria-label="Menu"><ul><li><a href="research.html">Research</a></li><li><a href="products.html">Products</a></li><li><a href="index.html#journal">Journal</a></li><li><a href="index.html#about">About</a></li></ul></nav>
+  <a class="pill" href="products.html#download">Download</a>
+</div>
+<main id="main">
+
+<section class="section hero" data-wave="sweep">
+  <div class="wrap grid">
+    <p class="note" data-note="entry">You ask something.</p>
+    <h1 class="display">We study how far intelligence can go on the devices you already own.</h1>
+    <div class="text">
+      <p class="lede">Oscilla is an independent applied AI lab. We research how far intelligence can go on the hardware you already own, and ship what we learn as apps for iPhone and Mac.</p>
+      <div class="actions">
+        <a class="pill" href="products.html#download">Get the apps</a>
+        <a class="link" href="research.html">Read the research</a>
+      </div>
+      <ul class="hero__facts">
+        <li>Independent lab, Washington, DC</li>
+        <li>Founded 2025</li>
+        <li>Free apps for iPhone and Mac</li>
+      </ul>
+    </div>
+    <p class="note note--end" data-note="ghost">The usual route: out to a data centre and back.</p>
+    <p class="note note--end" data-note="stay">Ours stays here.</p>
+  </div>
+</section>
+
+<section class="section section--tight-top" id="layers" aria-labelledby="layers-h">
+  <div class="wrap grid">
+    <div class="text section__head">
+      <h2 class="h2" id="layers-h">Every layer of local AI</h2>
+      <p class="lede">We work on the engine, the model, the system and the apps. Three of the four are released. One is still research, and we say so.</p>
+    </div>
+    <div class="text rows">
+      <article class="row" data-wave="pulse">
+        <p class="note">It becomes tokens.</p>
+        <div class="row__name"><span class="label">The engine</span><h3 class="h3">OS Inference</h3></div>
+        <div class="row__body">
+          <p>An experimental inference engine for Apple silicon, with an emphasis on iPhone. It is active research and has not been released.</p>
+          <div class="row__foot"><span class="status status--research">In research</span><a class="link" href="research.html#os-inference">About the research</a></div>
+        </div>
+      </article>
+      <article class="row" data-wave="burst">
+        <p class="note">A model on the device does the work.</p>
+        <div class="row__name"><span class="label">The model</span><h3 class="h3">OSLO 1.5B</h3></div>
+        <div class="row__body">
+          <p>Our first fine-tuned language model, built for local use. It is based on Qwen 2.5, has a 32K context window and takes about 1.6 GB on device.</p>
+          <div class="row__foot"><span class="status">Released</span><a class="link" href="research.html#oslo">Model details</a></div>
+        </div>
+      </article>
+      <article class="row" data-wave="split">
+        <p class="note">If the phone needs more, your Mac helps over your own network.</p>
+        <div class="row__name"><span class="label">The system</span><h3 class="h3">OS Bridge</h3></div>
+        <div class="row__body">
+          <p>Use your Mac’s models, Projects, Assistants and conversations from your iPhone. The two pair by QR code on the same local network, and inference stays on the Mac.</p>
+          <div class="row__foot"><span class="status">Released</span><a class="link" href="products.html#bridge">How pairing works</a></div>
+        </div>
+      </article>
+      <article class="row" data-wave="calm">
+        <p class="note">The answer appears.</p>
+        <div class="row__name"><span class="label">The apps</span><h3 class="h3">Oscilla for iOS and macOS</h3></div>
+        <div class="row__body">
+          <p>Discover, download and run open models directly on your own devices. Free, with no subscription and no app-imposed rate limits.</p>
+          <div class="row__foot"><span class="status">Released</span><a class="link" href="products.html">See the apps</a></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section section--tight-top essay" id="about" aria-labelledby="about-h">
+  <div class="wrap grid">
+    <div class="text">
+      <h2 class="h2" id="about-h">Why a lab for local AI</h2>
+      <div class="prose">
+        <p>Most of what you would ask an AI model about is already on your phone or your laptop: your notes, your files, your unfinished thinking. We think intelligence should run where that data already is, so the data does not have to travel to be useful.</p>
+        <p>We also think the hardware people own is more capable than it is given credit for. An iPhone 13 can run a language model with 1.5 billion parameters by itself. A Mac can run larger ones. Our research asks how far that goes: how to make models run faster, in less memory and with less energy on Apple silicon.</p>
+        <p>Two plainer convictions follow. Software you depend on should not meter you, so the apps are free, with no subscription and no app-imposed rate limits. And you should choose your own models, so the library is open: 65 models across 15 families, and you can import others. We are a small lab. What we learn, we ship, so you can try it yourself.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--tight-top" id="apps" aria-labelledby="apps-h">
+  <div class="wrap grid">
+    <div class="text section__head">
+      <h2 class="h2" id="apps-h">The apps are where you try the work</h2>
+      <p class="lede">Both run open models on the device in front of you, from the same library of 65.</p>
+    </div>
+    <div class="glimpse">
+      <figure class="device mac" role="img" aria-label="Line drawing of Oscilla for macOS showing a prompt field and the model library">
+          <div class="mac__bar"><i></i><i></i><i></i><span>Oscilla</span></div>
+          <div class="mac__body">
+            <ul class="mac__side"><li>Conversations</li><li>Projects</li><li>Assistants</li><li class="is-on">Models</li></ul>
+            <div class="mac__main">
+              <p class="screen-title">How can I help today?</p>
+              <div class="screen-field"><span>Ask anything</span><i></i></div>
+              <ul class="screen-list"><li><span>Llama 3.2 (3B)</span><span>1.82 GB</span></li><li><span>Gemma 4 (E2B)</span><span>3.58 GB</span></li><li><span>LFM 2.5 VL (1.6B)</span><span>1.5 GB</span></li><li><span>Ministral 3 (3B)</span><span>2.78 GB</span></li><li><span>Nemotron Mini (4B)</span><span>2.39 GB</span></li></ul>
+            </div>
+          </div>
+        </figure>
+      <div class="glimpse__copy glimpse__copy--mac">
+        <h3>Oscilla for macOS</h3>
+        <p>Run larger open models in a native desktop app, with Assistants, Projects and voice mode.</p>
+        <a class="pill" href="https://www.oscilla.ai/download">Download for Mac</a>
+      </div>
+      <figure class="device phone" role="img" aria-label="Line drawing of Oscilla for iOS showing the model library and a prompt field">
+          <div class="phone__island"></div>
+          <p class="screen-title">Models</p>
+          <p class="screen-sub">On this iPhone</p>
+          <ul class="screen-list"><li><span>Llama 3.2 (3B)</span><span>1.82 GB</span></li><li><span>Gemma 4 (E2B)</span><span>3.58 GB</span></li><li><span>LFM 2.5 VL (1.6B)</span><span>1.5 GB</span></li><li><span>Ministral 3 (3B)</span><span>2.78 GB</span></li><li><span>Nemotron Mini (4B)</span><span>2.39 GB</span></li></ul>
+          <div class="screen-field"><span>How can I help today?</span><i></i></div>
+          <div class="phone__home"></div>
+        </figure>
+      <div class="glimpse__copy glimpse__copy--phone">
+        <h3>Oscilla for iOS</h3>
+        <p>Discover, download and run open models directly on iPhone.</p>
+        <a class="pill" href="https://apps.apple.com/us/app/oscilla-local-ai/id6759628356">Download for iPhone</a>
+      </div>
+    </div>
+    <p class="meta text fig-note">The screens are drawings, not screenshots. <a class="link" href="products.html">More about the apps</a></p>
+  </div>
+</section>
+
+<section class="section section--tight-top" id="journal" aria-labelledby="journal-h">
+  <div class="wrap grid">
+    <div class="text section__head">
+      <h2 class="h2" id="journal-h">Journal</h2>
+    </div>
+    <ul class="journal text"><li><p class="meta">Model release<span class="gap"></span>30 Oct 2026</p><a href="https://www.oscilla.ai/blog/inside-lfm3-liquid-ai-oscilla">Inside LFM3: Liquid AI’s latest models come to Oscilla</a></li><li><p class="meta">Research<span class="gap"></span>9 Oct 2026</p><a href="https://www.oscilla.ai/blog/introducing-oslo-1.5b-our-first-model-built-for-local-ai">Introducing OSLO 1.5B, our first model built for local AI</a></li><li><p class="meta">Essay<span class="gap"></span>9 Oct 2026</p><a href="https://www.oscilla.ai/blog/why-open-models-matter-for-the-future-of-ai">Why open models matter for the future of AI</a></li></ul>
+  </div>
+</section>
+
+</main>
+<section class="band" id="download" data-wave="flat" aria-labelledby="download-h">
+  <div class="wrap grid">
+    <div class="text">
+      <h2 class="display" id="download-h">The work is free to try.</h2>
+      <p class="lede">No subscription, no purchase and no app-imposed rate limits. Oscilla for iOS needs iOS 26 or later. Oscilla for macOS needs macOS 26 or later on Apple silicon.</p>
+      <div class="actions actions--tight">
+        <a class="pill" href="https://apps.apple.com/us/app/oscilla-local-ai/id6759628356">Download for iPhone</a>
+        <a class="pill" href="https://www.oscilla.ai/download">Download for Mac</a>
+      </div>
+    </div>
+    <p class="note note--end">Nothing left the room.</p>
+  </div>
+  <div class="wrap"><div class="flatline" data-wave-end></div></div>
+</section>
+<footer class="site-footer">
+  <div class="wrap grid">
+    <div class="foot-id">
+      <a class="logo" href="index.html"><img src="../assets/oscilla-lockup-dark.svg" alt="Oscilla" width="102" height="20"></a>
+      <p>An independent applied AI lab in Washington, DC.</p>
+    </div>
+    <nav class="foot-col" aria-label="Site">
+      <h2>Site</h2>
+      <ul>
+        <li><a href="research.html">Research</a></li>
+        <li><a href="products.html">Products</a></li>
+        <li><a href="index.html#journal">Journal</a></li>
+        <li><a href="index.html#about">About</a></li>
+      </ul>
+    </nav>
+    <nav class="foot-col" aria-label="Elsewhere">
+      <h2>Elsewhere</h2>
+      <ul>
+        <li><a href="https://x.com/OscillaAI">X</a></li>
+        <li><a href="https://www.linkedin.com/company/oscilla-ai/">LinkedIn</a></li>
+        <li><a href="mailto:contact@oscilla.ai">contact@oscilla.ai</a></li>
+      </ul>
+    </nav>
+    <nav class="foot-col" aria-label="Legal">
+      <h2>Legal</h2>
+      <ul>
+        <li><a href="https://www.oscilla.ai/terms-of-service">Terms</a></li>
+        <li><a href="https://www.oscilla.ai/privacy-policy">Privacy</a></li>
+      </ul>
+    </nav>
+    <div class="foot-legal"><p>© 2026 Oscilla</p><div class="theme" role="group" aria-label="Theme"><button type="button" data-theme-set="dark" aria-pressed="true">Dark</button><button type="button" data-theme-set="light" aria-pressed="false">Light</button></div></div>
+  </div>
+</footer>
+<script src="site.js"></script>
+</body>
+</html>

@@ -312,10 +312,13 @@
     lines = defs.map(function (def, idx) {
       /* Dashed lines cannot be revealed by dash offset, so they sit in the group clipped to the reach. */
       var ln = { cur: lines[idx] ? lines[idx].cur : 0, pin: !!def.pin, clip: !!def.clip, glow: null };
-      if (def.glow) ln.glow = mk('path', def.clip ? 'wave-glow-dashed' : '', def.clip ? gExtras : gGlow);
+      if (def.glow) {
+        ln.glow = mk('path', def.clip ? 'wave-glow-dashed' : 'wave-glow-outer', def.clip ? gExtras : gGlow);
+        ln.glow2 = mk('path', def.clip ? 'wave-glow-dashed wave-glow-dashed--inner' : 'wave-glow-inner', def.clip ? gExtras : gGlow);
+      }
       ln.el = mk('path', def.cls, def.clip ? gExtras : gLines);
       ln.el.setAttribute('d', def.d);
-      if (ln.glow) ln.glow.setAttribute('d', def.d);
+      if (ln.glow) { ln.glow.setAttribute('d', def.d); ln.glow2.setAttribute('d', def.d); }
       var len = ln.el.getTotalLength();
       var n = Math.max(2, Math.ceil(len / 6));
       var ys = new Float32Array(n + 1), xs = new Float32Array(n + 1), py = new Float32Array(n + 1), m = -1e9, j, pt;
@@ -587,7 +590,7 @@
     if (reduce.matches) {
       lines.forEach(function (ln) {
         ln.el.style.strokeDasharray = ''; ln.el.style.strokeDashoffset = ''; ln.cur = ln.len;
-        if (ln.glow) { ln.glow.style.strokeDasharray = ''; ln.glow.style.strokeDashoffset = ''; }
+        if (ln.glow) [ln.glow, ln.glow2].forEach(function (g) { g.style.strokeDasharray = ''; g.style.strokeDashoffset = ''; });
       });
       sync(Infinity);
       return;
@@ -610,7 +613,7 @@
     var a = r(ln.len + 2) + ' ' + r(ln.len + 2), o = r(ln.len + 2 - ln.cur);
     ln.el.style.strokeDasharray = a;
     ln.el.style.strokeDashoffset = o;
-    if (ln.glow) { ln.glow.style.strokeDasharray = a; ln.glow.style.strokeDashoffset = o; }
+    if (ln.glow) [ln.glow, ln.glow2].forEach(function (g) { g.style.strokeDasharray = a; g.style.strokeDashoffset = o; });
   }
   function tick(now) {
     raf = 0;

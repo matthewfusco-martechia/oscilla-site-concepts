@@ -631,34 +631,16 @@ a { color: inherit; }
 }
 
 /* ==========================================================
-   Blend: Signal's type (one grotesk, medium weight, tight tracking)
-   on Waveform's line, with the dot-matrix field from Oscilla's brand.
+   Blend: one grotesk (Geist, Oscilla's brand face) at regular weight
+   with tight tracking, on Waveform's line.
    ========================================================== */
-:root { --serif: "Hanken Grotesk", "Helvetica Neue", Helvetica, Arial, sans-serif; }
+:root, [data-theme] { --serif: "Geist", "Helvetica Neue", Helvetica, Arial, sans-serif; --sans: "Geist", "Helvetica Neue", Helvetica, Arial, sans-serif; }
 body { font-size: 17px; line-height: 1.5; }
-.display { font-weight: 500; font-size: clamp(40px, 5.3vw, 84px); line-height: 1.04; letter-spacing: -0.035em; }
-.h2 { font-weight: 500; font-size: clamp(30px, 3.4vw, 52px); line-height: 1.06; letter-spacing: -0.03em; }
+.display { font-weight: 400; font-size: clamp(40px, 5.4vw, 86px); line-height: 1.03; letter-spacing: -0.045em; }
+.h2 { font-weight: 400; font-size: clamp(30px, 3.4vw, 52px); line-height: 1.06; letter-spacing: -0.04em; }
 .h3 { font-weight: 500; font-size: clamp(22px, 2vw, 29px); line-height: 1.15; letter-spacing: -0.025em; }
 .lede { font-size: 18px; line-height: 1.5; color: var(--muted); max-width: 32em; }
 .prose p { font-size: 19px; line-height: 1.55; max-width: 31em; }
 .body { font-size: 17px; line-height: 1.55; max-width: 32em; }
 .sheet li a { font-weight: 500; font-size: 34px; letter-spacing: -0.03em; }
 .phone .screen-title { font-weight: 500; font-size: 22px; letter-spacing: -0.025em; }
-
-/* Dot-matrix field: abstract texture, sits behind the line and the text */
-.hero, .page-hero { position: relative; }
-.hero::before, .page-hero::before {
-  content: ""; position: absolute; z-index: -1; pointer-events: none;
-  inset: calc(-1 * var(--header-h, 72px)) calc(50% - 50vw) 0;
-  background-image: radial-gradient(circle, var(--dot) 1.15px, transparent 1.6px);
-  background-size: 8px 8px;
-  -webkit-mask-image:
-    radial-gradient(ellipse 48% 50% at 76% 36%, #000 0%, transparent 70%),
-    radial-gradient(ellipse 24% 30% at 46% 6%, rgba(0,0,0,.5) 0%, transparent 70%);
-  mask-image:
-    radial-gradient(ellipse 48% 50% at 76% 36%, #000 0%, transparent 70%),
-    radial-gradient(ellipse 24% 30% at 46% 6%, rgba(0,0,0,.5) 0%, transparent 70%);
-}
-:root { --dot: rgba(255,255,255,.42); }
-[data-theme="light"] { --dot: rgba(0,0,0,.22); }
-body { isolation: isolate; }

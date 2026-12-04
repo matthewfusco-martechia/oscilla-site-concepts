@@ -715,3 +715,46 @@
   wrap.appendChild(sel);
   document.body.appendChild(wrap);
 })();
+
+/* Prototype review control: line colour (?line=hex or the picker, saved in localStorage) */
+(function () {
+  var KEY = 'oscilla-line';
+  var root = document.documentElement;
+  var SWATCHES = [
+    ['Ember', '#ff6a2b'], ['White', '#f2f2f0'], ['Amber', '#ffb020'], ['Red', '#ff3b30'],
+    ['Pink', '#ff4fa3'], ['Violet', '#8b7bff'], ['Blue', '#4f8cff'], ['Cyan', '#2fd6d6'], ['Green', '#3ddc84']
+  ];
+  var valid = function (v) { return /^#[0-9a-f]{6}$/i.test(v || ''); };
+  var bar = document.createElement('div');
+  bar.className = 'line-pick'; bar.setAttribute('role', 'group'); bar.setAttribute('aria-label', 'Prototype: line colour');
+  var label = document.createElement('span'); label.className = 'line-pick__label'; label.textContent = 'Line colour';
+  bar.appendChild(label);
+  var buttons = [];
+  var custom = document.createElement('input');
+  custom.type = 'color'; custom.setAttribute('aria-label', 'Custom line colour');
+  function apply(hex, save) {
+    if (hex) { root.style.setProperty('--line', hex); root.style.setProperty('--accent', hex); custom.value = hex; }
+    else { root.style.removeProperty('--line'); root.style.removeProperty('--accent'); }
+    buttons.forEach(function (b) { b.setAttribute('aria-pressed', String(!!hex && b.dataset.hex === hex.toLowerCase())); });
+    if (save) { try { hex ? localStorage.setItem(KEY, hex) : localStorage.removeItem(KEY); } catch (e) {} }
+  }
+  SWATCHES.forEach(function (s) {
+    var b = document.createElement('button');
+    b.type = 'button'; b.dataset.hex = s[1]; b.title = s[0]; b.setAttribute('aria-label', s[0]);
+    b.style.setProperty('--sw', s[1]);
+    b.addEventListener('click', function () { apply(s[1], true); });
+    buttons.push(b); bar.appendChild(b);
+  });
+  custom.addEventListener('input', function () { apply(custom.value, true); });
+  bar.appendChild(custom);
+  var start = null;
+  try {
+    var q = new URLSearchParams(location.search).get('line');
+    if (q && valid('#' + q.replace('#', ''))) start = '#' + q.replace('#', '');
+    else if (valid(localStorage.getItem(KEY))) start = localStorage.getItem(KEY);
+  } catch (e) {}
+  custom.value = start || '#ff6a2b';
+  apply(start, !!start);
+  if (!start) buttons[0].setAttribute('aria-pressed', 'true');
+  (document.body ? Promise.resolve() : new Promise(function (r) { document.addEventListener('DOMContentLoaded', r); })).then(function () { document.body.appendChild(bar); });
+})();
